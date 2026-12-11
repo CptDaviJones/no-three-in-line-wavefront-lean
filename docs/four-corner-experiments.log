@@ -1,0 +1,244 @@
+Four-corner certificate: replay and search runs
+Date: 2026-12-11.  Compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, flags -O3 -march=native.  Two cores of a shared cloud machine.
+Programs: tools/extract_leaves.py and tools/fourcorner.c of this repository.
+These are runs of an ordinary program.  They are not part of the Lean proof,
+and only the first two commands concern the certificate that Lean checks.
+Times are wall-clock seconds and depend on the machine.
+
+== 1. The certificate in the Lean sources ==
+
+$ python3 tools/extract_leaves.py Conjectures/NoThreeInLine/DensityGain leaves.txt
+files 21  leaves 871  blocks 5807  kernel evaluations 5807  combine nodes 292  boxes below the diagonal 26
+slope bins: total 64736  smallest 2  median 67  largest 327
+leaves by level {0: 1, 1: 13, 2: 95, 3: 502, 4: 256, 5: 4}
+slope bins by level {0: 3, 1: 162, 2: 4374, 3: 36376, 4: 23422, 5: 399}
+block lengths {1: 63, 2: 79, 3: 95, 4: 79, 5: 78, 6: 64, 7: 68, 8: 78, 9: 73, 10: 54, 11: 69, 12: 5007}
+roots not covered: none
+[exit 0]
+
+$ fourcorner replay leaves.txt
+leaves 871  blocks 5807  slope bins 64736
+block entries that differ from the Lean source: 0
+leaves whose largest vertex total exceeds 330 M^2 n: 0
+largest certified bound: 3.299996286
+[0.2 s, exit 0]
+
+== 2. The rule of the published program: published bound, 16*2^level slope bins ==
+
+$ fourcorner search 328/100 paper published
+target 328/100  order published  bins 16*2^level  COVERED
+leaves 45381  slope bins 65772688  subdivided 15191  deepest level 8  largest score/(peak n) 0.999999
+boxes tested 60572  bins tried 75194160  largest accepted ceil(score/n) 12678736196647
+tested by level: 21 75 266 922 3261 10738 23803 21317 169
+leaves by level: 1 6 31 98 563 4772 18468 21273 169
+bins by level: 16 192 1984 12544 144128 2443264 18911232 43567104 692224
+[18.9 s, exit 0]
+
+$ fourcorner search 33/10 paper published
+target 33/10  order published  bins 16*2^level  COVERED
+leaves 26105  slope bins 25864464  subdivided 8753  deepest level 7  largest score/(peak n) 0.999997
+boxes tested 34858  bins tried 29573936  largest accepted ceil(score/n) 12756013493465
+tested by level: 21 75 266 922 3257 10246 17333 2738
+leaves by level: 1 6 31 99 683 5900 16647 2738
+bins by level: 16 192 1984 12672 174848 3020800 17046528 5607424
+[7.0 s, exit 0]
+
+== 3. Three ways of bounding a box, same greedy rule ==
+
+$ fourcorner search 33/10 512 published
+target 33/10  order published  nmax 512  COVERED
+leaves 27444  slope bins 4375635  subdivided 9200  deepest level 8  largest score/(peak n) 1.000000
+boxes tested 36644  bins tried 40647867  largest accepted ceil(score/n) 12756051634867
+tested by level: 21 75 262 914 3245 9995 17333 4758 41
+leaves by level: 1 7 29 94 734 5649 16142 4747 41
+bins by level: 3 104 850 3686 82968 847720 2690640 743104 6560
+[10.6 s, exit 0]
+
+$ fourcorner search 33/10 512 binmax
+target 33/10  order binmax  nmax 512  COVERED
+leaves 8033  slope bins 1236925  subdivided 2698  deepest level 7  largest score/(peak n) 1.000000
+boxes tested 10731  bins tried 11417404  largest accepted ceil(score/n) 12756046652940
+tested by level: 21 75 247 839 2650 5231 1661 7
+leaves by level: 1 11 33 171 1336 4815 1659 7
+bins by level: 3 305 1203 19298 183860 766992 264144 1120
+[27.3 s, exit 0]
+
+$ fourcorner search 33/10 512 corner
+target 33/10  order corner  nmax 512  COVERED
+leaves 679  slope bins 70881  subdivided 227  deepest level 4  largest score/(peak n) 0.999996
+boxes tested 906  bins tried 676556  largest accepted ceil(score/n) 12756006241497
+tested by level: 21 71 235 461 118
+leaves by level: 2 10 118 431 118
+bins by level: 115 420 11018 45376 13952
+[1.5 s, exit 0]
+
+$ fourcorner search Jstar 512 published
+target Jstar  order published  nmax 512  COVERED
+leaves 52128  slope bins 10868525  subdivided 17442  deepest level 8  largest score/(peak n) 1.000000
+boxes tested 69570  bins tried 97896815  largest accepted ceil(score/n) 12678736045689
+tested by level: 21 75 262 914 3245 10468 23803 26563 4219
+leaves by level: 1 7 29 94 615 4502 17155 25506 4219
+bins by level: 3 116 1386 4708 77164 663572 3245848 5915664 960064
+[24.0 s, exit 0]
+
+$ fourcorner search Jstar 512 binmax
+target Jstar  order binmax  nmax 512  COVERED
+leaves 15024  slope bins 3023636  subdivided 5037  deepest level 7  largest score/(peak n) 1.000000
+boxes tested 20061  bins tried 27434036  largest accepted ceil(score/n) 12678735622959
+tested by level: 21 75 247 843 2754 6607 8098 1416
+leaves by level: 1 11 32 148 1095 4578 7743 1416
+bins by level: 3 599 1058 17060 146564 801328 1726304 330720
+[66.3 s, exit 0]
+
+$ fourcorner search Jstar 512 corner
+target Jstar  order corner  nmax 512  COVERED
+leaves 923  slope bins 125620  subdivided 310  deepest level 5  largest score/(peak n) 1.000000
+boxes tested 1233  bins tried 1150448  largest accepted ceil(score/n) 12678730924067
+tested by level: 21 71 239 535 336 31
+leaves by level: 2 9 103 450 328 31
+bins by level: 163 172 9349 58360 51528 6048
+[2.7 s, exit 0]
+
+$ fourcorner search 33/10 4096 published
+target 33/10  order published  nmax 4096  COVERED
+leaves 22531  slope bins 5654599  subdivided 7558  deepest level 7  largest score/(peak n) 1.000000
+boxes tested 30089  bins tried 52220811  largest accepted ceil(score/n) 12756052641916
+tested by level: 21 75 262 914 3221 9770 14660 1166
+leaves by level: 1 7 29 100 767 6094 14367 1166
+bins by level: 3 104 850 8166 156108 1699096 3573440 216832
+[12.7 s, exit 0]
+
+$ fourcorner search 33/10 4096 binmax
+target 33/10  order binmax  nmax 4096  COVERED
+leaves 6812  slope bins 1517387  subdivided 2290  deepest level 6  largest score/(peak n) 1.000000
+boxes tested 9102  bins tried 15339992  largest accepted ceil(score/n) 12756046652940
+tested by level: 21 75 247 835 2602 4669 653
+leaves by level: 1 11 34 179 1429 4505 653
+bins by level: 3 305 2739 36624 363268 993440 121008
+[35.3 s, exit 0]
+
+$ fourcorner search 33/10 4096 corner
+target 33/10  order corner  nmax 4096  COVERED
+leaves 607  slope bins 94393  subdivided 203  deepest level 4  largest score/(peak n) 0.999999
+boxes tested 810  bins tried 955996  largest accepted ceil(score/n) 12756041921841
+tested by level: 21 71 235 409 74
+leaves by level: 2 10 131 390 74
+bins by level: 115 420 24970 59176 9712
+[2.2 s, exit 0]
+
+$ fourcorner search Jstar 4096 published
+target Jstar  order published  nmax 4096  COVERED
+leaves 40569  slope bins 12848765  subdivided 13582  deepest level 8  largest score/(peak n) 1.000000
+boxes tested 54151  bins tried 131521719  largest accepted ceil(score/n) 12678736196647
+tested by level: 21 75 262 914 3245 10301 21651 17513 169
+leaves by level: 1 7 29 94 657 4874 17269 17469 169
+bins by level: 3 116 1386 4708 127980 1356012 6035520 5278688 44352
+[32.9 s, exit 0]
+
+$ fourcorner search Jstar 4096 binmax
+target Jstar  order binmax  nmax 4096  COVERED
+leaves 11556  slope bins 3544188  subdivided 3875  deepest level 7  largest score/(peak n) 1.000000
+boxes tested 15431  bins tried 36461052  largest accepted ceil(score/n) 12678735937748
+tested by level: 21 75 247 843 2736 6136 5284 89
+leaves by level: 1 11 32 153 1195 4814 5261 89
+bins by level: 3 599 1058 23332 286364 1641920 1566176 24736
+[82.2 s, exit 0]
+
+$ fourcorner search Jstar 4096 corner
+target Jstar  order corner  nmax 4096  COVERED
+leaves 826  slope bins 146641  subdivided 277  deepest level 4  largest score/(peak n) 1.000000
+boxes tested 1103  bins tried 1619720  largest accepted ceil(score/n) 12678730924067
+tested by level: 21 71 235 507 269
+leaves by level: 2 10 106 439 269
+bins by level: 163 940 17758 79380 48400
+[3.7 s, exit 0]
+
+== 4. The certificate's order for targets below Jstar ==
+
+$ fourcorner search 327/100 4096 corner
+target 327/100  order corner  nmax 4096  COVERED
+leaves 962  slope bins 246600  subdivided 323  deepest level 5  largest score/(peak n) 1.000000
+boxes tested 1285  bins tried 2268444  largest accepted ceil(score/n) 12640082497128
+tested by level: 21 71 239 539 368 47
+leaves by level: 2 9 102 446 356 47
+bins by level: 227 172 17373 123924 91080 13824
+[5.4 s, exit 0]
+
+$ fourcorner search 3265/1000 4096 corner
+target 3265/1000  order corner  nmax 4096  COVERED
+leaves 1109  slope bins 295948  subdivided 372  deepest level 5  largest score/(peak n) 0.999998
+boxes tested 1481  bins tried 3043772  largest accepted ceil(score/n) 12620739621049
+tested by level: 21 71 239 563 504 83
+leaves by level: 2 9 96 436 483 83
+bins by level: 323 172 12433 112420 139144 31456
+[6.8 s, exit 0]
+
+$ fourcorner search 326/100 4096 corner
+target 326/100  order corner  nmax 4096  COVERED
+leaves 1273  slope bins 432178  subdivided 427  deepest level 6  largest score/(peak n) 1.000000
+boxes tested 1700  bins tried 4294624  largest accepted ceil(score/n) 12601432143394
+tested by level: 21 71 239 571 639 143 16
+leaves by level: 2 9 94 410 603 139 16
+bins by level: 451 172 17575 107252 223304 72032 11392
+[9.6 s, exit 0]
+
+$ fourcorner search 3255/1000 4096 corner
+target 3255/1000  order corner  nmax 4096  COVERED
+leaves 1551  slope bins 758914  subdivided 520  deepest level 7  largest score/(peak n) 1.000000
+boxes tested 2071  bins tried 7172264  largest accepted ceil(score/n) 12582105344194
+tested by level: 21 71 239 587 751 302 76 24
+leaves by level: 2 9 90 398 675 283 70 24
+bins by level: 643 172 17239 86556 355424 186880 81920 30080
+[16.1 s, exit 0]
+
+$ fourcorner search 32525/10000 4096 corner
+target 32525/10000  order corner  nmax 4096  COVERED
+leaves 1909  slope bins 1291628  subdivided 640  deepest level 8  largest score/(peak n) 1.000000
+boxes tested 2549  bins tried 12178176  largest accepted ceil(score/n) 12572442394549
+tested by level: 21 71 239 595 790 542 163 96 32
+leaves by level: 2 9 88 396 654 501 139 88 32
+bins by level: 899 172 17513 89820 371000 394688 185216 170112 62208
+[27.9 s, exit 0]
+
+$ fourcorner search 3251/1000 4096 corner
+target 3251/1000  order corner  nmax 4096  COVERED
+leaves 2592  slope bins 3446144  subdivided 868  deepest level 9  largest score/(peak n) 1.000000
+boxes tested 3460  bins tried 30810152  largest accepted ceil(score/n) 12566643551300
+tested by level: 21 71 239 603 814 721 259 188 276 268
+leaves by level: 2 9 86 398 633 656 212 119 209 268
+bins by level: 1027 172 16537 92664 360880 622032 371776 296576 683008 1001472
+[71.0 s, exit 0]
+
+== 5. Scores of unit boxes (upper estimates of J at single points) ==
+
+$ fourcorner scan 2048 256
+step 2048  N 256  points 4656  largest 3.267980 at x=163840 y=190464  (0.83333, 0.96875)
+[2.8 s, exit 0]
+
+$ fourcorner scan 256 512 159744 167937 186368 194561
+step 256  N 512  points 1089  largest 3.258887 at x=163072 y=189184  (0.82943, 0.96224)
+[1.2 s, exit 0]
+
+$ fourcorner scan 32 1024 162560 163585 188672 189697
+step 32  N 1024  points 1089  largest 3.254333 at x=163136 y=189280  (0.82975, 0.96273)
+[2.5 s, exit 0]
+
+$ fourcorner scan 4 2048 163072 163201 189216 189345
+step 4  N 2048  points 1089  largest 3.252074 at x=163112 y=189344  (0.82963, 0.96305)
+[4.9 s, exit 0]
+
+$ fourcorner scan 1 1024 163112 163113 189344 189345
+step 1  N 1024  points 1  largest 3.254328 at x=163112 y=189344  (0.82963, 0.96305)
+[0.0 s, exit 0]
+
+$ fourcorner scan 1 4096 163112 163113 189344 189345
+step 1  N 4096  points 1  largest 3.250945 at x=163112 y=189344  (0.82963, 0.96305)
+[0.0 s, exit 0]
+
+$ fourcorner scan 1 16384 163112 163113 189344 189345
+step 1  N 16384  points 1  largest 3.250107 at x=163112 y=189344  (0.82963, 0.96305)
+[0.0 s, exit 0]
+
+$ fourcorner scan 1024 1024 0 196608 0 196608 grid.csv
+step 1024  N 1024  points 18528  largest 3.254212 at x=162816 y=189440  (0.82812, 0.96354)
+[42.7 s, exit 0]
