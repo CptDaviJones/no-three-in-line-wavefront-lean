@@ -1,0 +1,441 @@
+import Conjectures.NoThreeInLine.DensityGain.CornerCompact
+
+namespace Wavefront.CornerRegions
+open BoxCover
+
+
+private theorem b1x0y6 : check leaf 3 ⟨1,0,6⟩ = true :=
+  from_blocks _ 14 _ (by decide) (by decide) (by decide)
+   (stitch 12 2
+   (chunk ⟨64735651287631,128618205406074,85677753354548,169193766614482⟩ (by decide +kernel))
+   (chunk ⟨909225657160,6585162863669,825060181497,6408225171951⟩ (by decide +kernel)))
+    (by decide)
+
+private theorem b1x0y7 : check leaf 3 ⟨1,0,7⟩ = true :=
+  from_blocks _ 29 _ (by decide) (by decide) (by decide)
+   (stitch 12 17
+   (chunk ⟨108167903590751,185147974451820,151921447475151,260497281949423⟩ (by decide +kernel))
+   (stitch 12 5
+   (chunk ⟨79088782247077,120295150611202,44097603349810,94382144803254⟩ (by decide +kernel))
+   (chunk ⟨3170080284207,11992859601702,579238765636,11351356444904⟩ (by decide +kernel))))
+    (by decide)
+
+private theorem b2x2y12 : check leaf 2 ⟨2,2,12⟩ = true :=
+  from_blocks _ 14 _ (by decide) (by decide) (by decide)
+   (stitch 12 2
+   (chunk ⟨123115886617106,151981288144846,133224114096551,166726141093984⟩ (by decide +kernel))
+   (chunk ⟨6262606506376,10369962296850,5926271794508,10874821627838⟩ (by decide +kernel)))
+    (by decide)
+
+private theorem b2x2y13 : check leaf 2 ⟨2,2,13⟩ = true :=
+  from_blocks _ 21 _ (by decide) (by decide) (by decide)
+   (stitch 12 9
+   (chunk ⟨152811927092973,180790121181489,174116895602788,206223371339995⟩ (by decide +kernel))
+   (chunk ⟨48610204681039,67068782450975,40976382897518,60996497788930⟩ (by decide +kernel)))
+    (by decide)
+
+private theorem b2x3y12 : check leaf 2 ⟨2,3,12⟩ = true :=
+  from_blocks _ 63 _ (by decide) (by decide) (by decide)
+   (stitch 36 27
+   (stitch 12 24
+   (chunk ⟨151261775344928,141690971095040,168637024646432,159458713927680⟩ (by decide +kernel))
+   (stitch 12 12
+   (chunk ⟨149518668436084,135729324560839,172553939913963,163310657461931⟩ (by decide +kernel))
+   (chunk ⟨172124175702010,187083929760414,193125626720754,225307906376899⟩ (by decide +kernel))))
+   (stitch 12 15
+   (chunk ⟨132361506958647,163427400092520,117505054836074,145346411205043⟩ (by decide +kernel))
+   (stitch 12 3
+   (chunk ⟨64554301597735,97446868401582,56840498695659,89434941683498⟩ (by decide +kernel))
+   (chunk ⟨14842556594255,20378291370569,11970713152034,19532798443835⟩ (by decide +kernel)))))
+    (by decide)
+
+private theorem b3x6y26 : check leaf 1 ⟨3,6,26⟩ = true :=
+  from_blocks _ 21 _ (by decide) (by decide) (by decide)
+   (stitch 12 9
+   (chunk ⟨178264437097286,182107927729840,187136830469445,193291818774544⟩ (by decide +kernel))
+   (chunk ⟨67025601542634,78235740624039,63603888304497,74430047748164⟩ (by decide +kernel)))
+    (by decide)
+
+private theorem b3x6y27 : check leaf 1 ⟨3,6,27⟩ = true :=
+  from_blocks _ 30 _ (by decide) (by decide) (by decide)
+   (stitch 12 18
+   (chunk ⟨174554293693642,176054716420904,186723855242479,190209093482983⟩ (by decide +kernel))
+   (stitch 12 6
+   (chunk ⟨148012588507695,161095691467796,142305035468351,157775531545444⟩ (by decide +kernel))
+   (chunk ⟨26646914512038,34288829579216,25908829327101,33709633492612⟩ (by decide +kernel))))
+    (by decide)
+
+private theorem b3x7y26 : check leaf 1 ⟨3,7,26⟩ = true :=
+  from_blocks _ 33 _ (by decide) (by decide) (by decide)
+   (stitch 12 21
+   (chunk ⟨168744644917555,151002301131803,177024540642282,161994913050082⟩ (by decide +kernel))
+   (stitch 12 9
+   (chunk ⟨178468083630852,189472961702495,178567139430257,190547513372272⟩ (by decide +kernel))
+   (chunk ⟨56795779782905,69994340076921,54953010767955,67860216665600⟩ (by decide +kernel))))
+    (by decide)
+
+private theorem b3x7y27 : check leaf 1 ⟨3,7,27⟩ = true :=
+  from_blocks _ 48 _ (by decide) (by decide) (by decide)
+   (stitch 24 24
+   (stitch 12 12
+   (chunk ⟨172865727319263,154087922982433,180547960483351,164319495899537⟩ (by decide +kernel))
+   (chunk ⟨202199072968261,199505855155421,216207484508277,213033956596568⟩ (by decide +kernel)))
+   (stitch 12 12
+   (chunk ⟨145336297205469,159280433531366,136385940906735,150821983862107⟩ (by decide +kernel))
+   (chunk ⟨68963374542093,85851299678734,66890126576353,84003429440379⟩ (by decide +kernel))))
+    (by decide)
+
+private theorem b2x3y13 : check leaf 2 ⟨2,3,13⟩ = true := combine _ 1 b3x6y26 b3x6y27 b3x7y26 b3x7y27
+
+private theorem b1x1y6 : check leaf 3 ⟨1,1,6⟩ = true := combine _ 2 b2x2y12 b2x2y13 b2x3y12 b2x3y13
+
+private theorem b2x2y14 : check leaf 2 ⟨2,2,14⟩ = true :=
+  from_blocks _ 40 _ (by decide) (by decide) (by decide)
+   (stitch 24 16
+   (stitch 12 12
+   (chunk ⟨157056801202823,180913565689402,183517706394836,212495623124434⟩ (by decide +kernel))
+   (chunk ⟨175329040803124,203417391333932,176998678187229,211868935790076⟩ (by decide +kernel)))
+   (stitch 12 4
+   (chunk ⟨53188734362946,77797704833860,46881773081721,69693172183091⟩ (by decide +kernel))
+   (chunk ⟨7437111186946,16030308151561,7800827160961,15191618726297⟩ (by decide +kernel))))
+    (by decide)
+
+private theorem b3x4y30 : check leaf 1 ⟨3,4,30⟩ = true :=
+  from_blocks _ 15 _ (by decide) (by decide) (by decide)
+   (stitch 12 3
+   (chunk ⟨159365618169205,174174107287831,165267881619363,180462688987944⟩ (by decide +kernel))
+   (chunk ⟨7865106188713,10685808726230,7704994586206,10661277743886⟩ (by decide +kernel)))
+    (by decide)
+
+private theorem b3x4y31 : check leaf 1 ⟨3,4,31⟩ = true :=
+  from_blocks _ 16 _ (by decide) (by decide) (by decide)
+   (stitch 12 4
+   (chunk ⟨171397711661255,184441864845992,175758586314672,189520155841922⟩ (by decide +kernel))
+   (chunk ⟨10822371699622,14460935424070,10526623484594,14261431616995⟩ (by decide +kernel)))
+    (by decide)
+
+private theorem b3x5y30 : check leaf 1 ⟨3,5,30⟩ = true :=
+  from_blocks _ 29 _ (by decide) (by decide) (by decide)
+   (stitch 12 17
+   (chunk ⟨207844397065455,215773710850749,221385661800604,231020320282220⟩ (by decide +kernel))
+   (stitch 12 5
+   (chunk ⟨111446936111076,124411411108666,102786835281814,117416953068112⟩ (by decide +kernel))
+   (chunk ⟨15052754478128,20563331965591,14833617912541,19956685993552⟩ (by decide +kernel))))
+    (by decide)
+
+private theorem b3x5y31 : check leaf 1 ⟨3,5,31⟩ = true :=
+  from_blocks _ 32 _ (by decide) (by decide) (by decide)
+   (stitch 12 20
+   (chunk ⟨217385010238345,223322896620374,230699073525495,237891835895608⟩ (by decide +kernel))
+   (stitch 12 8
+   (chunk ⟨129757403451835,142907573704341,121889296727771,135877968458140⟩ (by decide +kernel))
+   (chunk ⟨25453224050138,33745037038581,24910133972594,32983931684329⟩ (by decide +kernel))))
+    (by decide)
+
+private theorem b2x2y15 : check leaf 2 ⟨2,2,15⟩ = true := combine _ 1 b3x4y30 b3x4y31 b3x5y30 b3x5y31
+
+private theorem b3x6y28 : check leaf 1 ⟨3,6,28⟩ = true :=
+  from_blocks _ 38 _ (by decide) (by decide) (by decide)
+   (stitch 24 14
+   (stitch 12 12
+   (chunk ⟨178858840416308,175353426321158,190499877401632,188669872713501⟩ (by decide +kernel))
+   (chunk ⟨193390187352784,204296325336692,192387374347609,205821314777893⟩ (by decide +kernel)))
+   (stitch 12 2
+   (chunk ⟨68953250739571,83469657724809,64983589249107,79440639229267⟩ (by decide +kernel))
+   (chunk ⟨7660419778486,9978787409302,7502946346544,9782985252738⟩ (by decide +kernel))))
+    (by decide)
+
+private theorem b3x6y29 : check leaf 1 ⟨3,6,29⟩ = true :=
+  from_blocks _ 53 _ (by decide) (by decide) (by decide)
+   (stitch 24 29
+   (stitch 12 12
+   (chunk ⟨181494573428613,181000104870441,191998475012904,193849510081825⟩ (by decide +kernel))
+   (chunk ⟨222528908011895,222409218846774,234767379313235,237012768030964⟩ (by decide +kernel)))
+   (stitch 12 17
+   (chunk ⟨146468929360197,158073104754965,135396192417557,147594449377290⟩ (by decide +kernel))
+   (stitch 12 5
+   (chunk ⟨60189973839420,75107911167599,57680102373690,72851574222969⟩ (by decide +kernel))
+   (chunk ⟨18423146150200,24254700764874,18175742504756,23897991015450⟩ (by decide +kernel)))))
+    (by decide)
+
+set_option maxHeartbeats 8000000 in
+private theorem b3x7y28 : check leaf 1 ⟨3,7,28⟩ = true :=
+  from_blocks _ 77 _ (by decide) (by decide) (by decide)
+   (stitch 36 41
+   (stitch 12 24
+   (chunk ⟨191710929280180,168471434362880,200253330529460,179331208839168⟩ (by decide +kernel))
+   (stitch 12 12
+   (chunk ⟨173164169266300,158282437956067,182740622415847,169218420027119⟩ (by decide +kernel))
+   (chunk ⟨222115800914354,221358010742723,236231178461435,234243451904942⟩ (by decide +kernel))))
+   (stitch 24 17
+   (stitch 12 12
+   (chunk ⟨175670122632659,187928886877768,167842945735442,178788651744633⟩ (by decide +kernel))
+   (chunk ⟨99795746258380,113923706066351,91778377198033,108702506329956⟩ (by decide +kernel)))
+   (stitch 12 5
+   (chunk ⟨66191172543755,82811198976157,64180427191004,81329967338213⟩ (by decide +kernel))
+   (chunk ⟨24224688850491,30403130953006,23732069817574,29836509047501⟩ (by decide +kernel)))))
+    (by decide)
+
+set_option maxHeartbeats 8000000 in
+private theorem b3x7y29 : check leaf 1 ⟨3,7,29⟩ = true :=
+  from_blocks _ 161 _ (by decide) (by decide) (by decide)
+   (stitch 84 77
+   (stitch 36 48
+   (stitch 12 24
+   (chunk ⟨208872535994456,194233856163840,220193887301720,206677584379904⟩ (by decide +kernel))
+   (stitch 12 12
+   (chunk ⟨196720311235672,160755106185216,202219428983896,169954473148416⟩ (by decide +kernel))
+   (chunk ⟨172759990556403,157081650855936,180206583800553,165839456408962⟩ (by decide +kernel))))
+   (stitch 24 24
+   (stitch 12 12
+   (chunk ⟨185661717768549,173783313547523,199669090686178,187316117464380⟩ (by decide +kernel))
+   (chunk ⟨220570693415846,213496671628600,235067948734583,226896351695086⟩ (by decide +kernel)))
+   (stitch 12 12
+   (chunk ⟨240904321608801,239715384022431,250681985190336,248088431901190⟩ (by decide +kernel))
+   (chunk ⟨207920328210023,220426686787518,197384992634377,211194251593106⟩ (by decide +kernel)))))
+   (stitch 36 41
+   (stitch 12 24
+   (chunk ⟨151338610284221,167659277361512,143641664742670,155447259359453⟩ (by decide +kernel))
+   (stitch 12 12
+   (chunk ⟨111981399221252,122708257788075,101526684203009,115615749698304⟩ (by decide +kernel))
+   (chunk ⟨90318531831463,103341124550357,83291181156123,98966943727281⟩ (by decide +kernel))))
+   (stitch 24 17
+   (stitch 12 12
+   (chunk ⟨71515044831791,89275862283440,69554072781078,88452847008418⟩ (by decide +kernel))
+   (chunk ⟨62303098469828,78666981181773,60504986102867,76730184942637⟩ (by decide +kernel)))
+   (stitch 12 5
+   (chunk ⟨57389431218234,72480171602950,55772191738177,71535784577633⟩ (by decide +kernel))
+   (chunk ⟨22711742261128,29570970868473,22235854666804,28992385351006⟩ (by decide +kernel))))))
+    (by decide)
+
+private theorem b2x3y14 : check leaf 2 ⟨2,3,14⟩ = true := combine _ 1 b3x6y28 b3x6y29 b3x7y28 b3x7y29
+
+set_option maxHeartbeats 8000000 in
+private theorem b3x6y30 : check leaf 1 ⟨3,6,30⟩ = true :=
+  from_blocks _ 82 _ (by decide) (by decide) (by decide)
+   (stitch 36 46
+   (stitch 12 24
+   (chunk ⟨183634004277512,198036563213205,194779008170248,212542969510805⟩ (by decide +kernel))
+   (stitch 12 12
+   (chunk ⟨211949768368298,190949730312453,222756662764274,204916165310348⟩ (by decide +kernel))
+   (chunk ⟨237488915502257,246378581552527,246769608787146,255047400585492⟩ (by decide +kernel))))
+   (stitch 24 22
+   (stitch 12 12
+   (chunk ⟨165623044342543,180406212821075,154022347756486,167273364399389⟩ (by decide +kernel))
+   (chunk ⟨87727615931388,97422534859238,78928381960927,91946199068119⟩ (by decide +kernel)))
+   (stitch 12 10
+   (chunk ⟨53639796356459,68357893391623,52094280019405,67248050333427⟩ (by decide +kernel))
+   (chunk ⟨35694524689164,47435895577517,35664506501311,46670391328386⟩ (by decide +kernel)))))
+    (by decide)
+
+set_option maxHeartbeats 8000000 in
+private theorem b3x6y31 : check leaf 1 ⟨3,6,31⟩ = true :=
+  from_blocks _ 117 _ (by decide) (by decide) (by decide)
+   (stitch 60 57
+   (stitch 24 36
+   (stitch 12 12
+   (chunk ⟨179933565359041,212503227258670,192220403181264,229501487838365⟩ (by decide +kernel))
+   (chunk ⟨221355758192639,195298474229803,230827621190562,206848800373165⟩ (by decide +kernel)))
+   (stitch 12 24
+   (chunk ⟨229675696341974,215105694455706,240919181358562,228318999793650⟩ (by decide +kernel))
+   (stitch 12 12
+   (chunk ⟨250201995381266,254461772343313,259095150253710,261340191889690⟩ (by decide +kernel))
+   (chunk ⟨195267056895265,209475441591040,181722991782862,194852740613595⟩ (by decide +kernel)))))
+   (stitch 24 33
+   (stitch 12 12
+   (chunk ⟨118094584253594,130736831987820,109172676480077,122064434782091⟩ (by decide +kernel))
+   (chunk ⟨75150749125890,86330392253453,69057351275764,81118472621285⟩ (by decide +kernel)))
+   (stitch 12 21
+   (chunk ⟨57437448786065,70199106264261,53951667473009,69226427386603⟩ (by decide +kernel))
+   (stitch 12 9
+   (chunk ⟨45206232354507,59443653534513,45249000748445,58116556651227⟩ (by decide +kernel))
+   (chunk ⟨30417573142263,40968613114792,29743813322348,40290041412210⟩ (by decide +kernel))))))
+    (by decide)
+
+set_option maxHeartbeats 8000000 in
+private theorem b4x14y60 : check leaf 0 ⟨4,14,60⟩ = true :=
+  from_blocks _ 71 _ (by decide) (by decide) (by decide)
+   (stitch 36 35
+   (stitch 12 24
+   (chunk ⟨193341963734217,190266030324739,197675929902569,196222221597699⟩ (by decide +kernel))
+   (stitch 12 12
+   (chunk ⟨201576516316923,194871779634357,208471372923816,201607612859697⟩ (by decide +kernel))
+   (chunk ⟨235630236750826,237711346770251,234661145501225,236570726701763⟩ (by decide +kernel))))
+   (stitch 12 23
+   (chunk ⟨127218049686577,133529015820241,123055756653245,129201983597472⟩ (by decide +kernel))
+   (stitch 12 11
+   (chunk ⟨75586987152049,83434389611940,73895294117261,82196998696344⟩ (by decide +kernel))
+   (chunk ⟨53106674995872,60021839647564,52448603637925,59380246421819⟩ (by decide +kernel)))))
+    (by decide)
+
+set_option maxHeartbeats 8000000 in
+private theorem b4x14y61 : check leaf 0 ⟨4,14,61⟩ = true :=
+  from_blocks _ 84 _ (by decide) (by decide) (by decide)
+   (stitch 36 48
+   (stitch 12 24
+   (chunk ⟨200458799832038,197103469142228,205245515643878,203325662380244⟩ (by decide +kernel))
+   (stitch 12 12
+   (chunk ⟨194545323177863,187024464833215,200512199619030,192951930268844⟩ (by decide +kernel))
+   (chunk ⟨247117297428409,244313716308740,251856751012451,248565524910526⟩ (by decide +kernel))))
+   (stitch 24 24
+   (stitch 12 12
+   (chunk ⟨182478567478907,189903861455570,176699255460114,183777341419533⟩ (by decide +kernel))
+   (chunk ⟨98512453673966,104775127344267,95116812894843,101732345947110⟩ (by decide +kernel)))
+   (stitch 12 12
+   (chunk ⟨70322607340476,77948792311896,68736865176927,77025955227527⟩ (by decide +kernel))
+   (chunk ⟨56365303316020,63916645322129,55823971819659,63382646340444⟩ (by decide +kernel)))))
+    (by decide)
+
+set_option maxHeartbeats 8000000 in
+private theorem b4x15y60 : check leaf 0 ⟨4,15,60⟩ = true :=
+  from_blocks _ 86 _ (by decide) (by decide) (by decide)
+   (stitch 48 38
+   (stitch 24 24
+   (stitch 12 12
+   (chunk ⟨200718336034646,177250079080448,204912444672630,182199022256128⟩ (by decide +kernel))
+   (chunk ⟨179887506193118,173142411562320,185600715935086,178669756122368⟩ (by decide +kernel)))
+   (stitch 12 12
+   (chunk ⟨236074609543365,231023480540039,241319877118506,236025708390261⟩ (by decide +kernel))
+   (chunk ⟨204054945321107,209771046721878,199000719127106,204447114932354⟩ (by decide +kernel))))
+   (stitch 24 14
+   (stitch 12 12
+   (chunk ⟨114008541233006,120822230359408,110038822587083,117270182342343⟩ (by decide +kernel))
+   (chunk ⟨82453002568664,90380133379535,80606704274557,88961510758924⟩ (by decide +kernel)))
+   (stitch 12 2
+   (chunk ⟨65897689851862,73939752301432,65080643048911,73218353963168⟩ (by decide +kernel))
+   (chunk ⟨10223250493733,11488788619607,10119643669656,11378105704986⟩ (by decide +kernel)))))
+    (by decide)
+
+set_option maxHeartbeats 8000000 in
+private theorem b4x15y61 : check leaf 0 ⟨4,15,61⟩ = true :=
+  from_blocks _ 97 _ (by decide) (by decide) (by decide)
+   (stitch 48 49
+   (stitch 24 24
+   (stitch 12 12
+   (chunk ⟨205989365618469,185135974580224,210345360228261,190208800718848⟩ (by decide +kernel))
+   (chunk ⟨180421042872143,172951501733198,185771650515764,178089942666162⟩ (by decide +kernel)))
+   (stitch 12 12
+   (chunk ⟨225632084976242,220956636105496,232867696940931,228044233337084⟩ (by decide +kernel))
+   (chunk ⟨236676497276417,235891289033009,233010307171971,232353530353693⟩ (by decide +kernel))))
+   (stitch 24 25
+   (stitch 12 12
+   (chunk ⟨146821230207842,154460389406654,142484051961924,149898861724788⟩ (by decide +kernel))
+   (chunk ⟨93231527580377,100591555150465,90664681236601,97877230742395⟩ (by decide +kernel)))
+   (stitch 12 13
+   (chunk ⟨75667514247438,83535278445669,74038569203380,82406602057405⟩ (by decide +kernel))
+   (stitch 12 1
+   (chunk ⟨63601300325815,71403753831497,62801634549389,70756189938356⟩ (by decide +kernel))
+   (chunk ⟨5046929255476,5643363481329,4995333390317,5588291529386⟩ (by decide +kernel))))))
+    (by decide)
+
+private theorem b3x7y30 : check leaf 1 ⟨3,7,30⟩ = true := combine _ 0 b4x14y60 b4x14y61 b4x15y60 b4x15y61
+
+set_option maxHeartbeats 8000000 in
+private theorem b4x14y62 : check leaf 0 ⟨4,14,62⟩ = true :=
+  from_blocks _ 105 _ (by decide) (by decide) (by decide)
+   (stitch 48 57
+   (stitch 24 24
+   (stitch 12 12
+   (chunk ⟨204541071903174,207938525993213,209651879912369,214832291566312⟩ (by decide +kernel))
+   (chunk ⟨193665796052759,183695001883260,198402392388670,188776183709957⟩ (by decide +kernel)))
+   (stitch 12 12
+   (chunk ⟨226000334215697,221935786687067,233006760548254,228640173246058⟩ (by decide +kernel))
+   (chunk ⟨249965547282534,248340118128532,248479652278912,246887611927666⟩ (by decide +kernel))))
+   (stitch 24 33
+   (stitch 12 12
+   (chunk ⟨162982698471765,170939167084342,158401176317452,165602714050833⟩ (by decide +kernel))
+   (chunk ⟨98342644338821,104784463954154,95048681955129,101919051117572⟩ (by decide +kernel)))
+   (stitch 12 21
+   (chunk ⟨73917206290637,81460895923880,72075244608364,79474532717542⟩ (by decide +kernel))
+   (stitch 12 9
+   (chunk ⟨60691610109163,67838773025848,59582511188910,67423220148919⟩ (by decide +kernel))
+   (chunk ⟨40507438824866,45979819344930,40245806805072,45539567235515⟩ (by decide +kernel))))))
+    (by decide)
+
+set_option maxHeartbeats 8000000 in
+private theorem b4x14y63 : check leaf 0 ⟨4,14,63⟩ = true :=
+  from_blocks _ 110 _ (by decide) (by decide) (by decide)
+   (stitch 60 50
+   (stitch 24 36
+   (stitch 12 12
+   (chunk ⟨211190307512878,213381319994091,216069322481380,220066328979357⟩ (by decide +kernel))
+   (chunk ⟨198357525593546,187950020285329,203102918837088,192964354296624⟩ (by decide +kernel)))
+   (stitch 12 24
+   (chunk ⟨227634977865180,222607304579006,234917842917530,229627743401089⟩ (by decide +kernel))
+   (stitch 12 12
+   (chunk ⟨254895605349011,252669414319463,252488962925024,250591127160324⟩ (by decide +kernel))
+   (chunk ⟨175949958228943,183071634932834,170678744018220,176988659825774⟩ (by decide +kernel)))))
+   (stitch 24 26
+   (stitch 12 12
+   (chunk ⟨106794266544267,113307796107376,103074076278592,110196750262436⟩ (by decide +kernel))
+   (chunk ⟨75905004296229,83117168095207,73988121894369,80977631877000⟩ (by decide +kernel)))
+   (stitch 12 14
+   (chunk ⟨63755955354667,71011654780273,62437977133163,69899319788408⟩ (by decide +kernel))
+   (stitch 12 2
+   (chunk ⟨55116169092680,62332958387957,54744280741751,62048275686716⟩ (by decide +kernel))
+   (chunk ⟨8583411321395,9865877553969,8517664437690,9777824066055⟩ (by decide +kernel))))))
+    (by decide)
+
+set_option maxHeartbeats 8000000 in
+private theorem b4x15y62 : check leaf 0 ⟨4,15,62⟩ = true :=
+  from_blocks _ 116 _ (by decide) (by decide) (by decide)
+   (stitch 60 56
+   (stitch 24 36
+   (stitch 12 12
+   (chunk ⟨215366464403388,192013509066752,219851055413180,197320129904640⟩ (by decide +kernel))
+   (chunk ⟨182961108737605,174082295628342,187525310938033,178444532502243⟩ (by decide +kernel)))
+   (stitch 12 24
+   (chunk ⟨207292619804733,200957909708489,214623480991222,208129228653450⟩ (by decide +kernel))
+   (stitch 12 12
+   (chunk ⟨250717920909809,245925838775819,255160044544589,249958656832415⟩ (by decide +kernel))
+   (chunk ⟨210217972723073,214534963657398,203039000105204,207345859407208⟩ (by decide +kernel)))))
+   (stitch 24 32
+   (stitch 12 12
+   (chunk ⟨133877982165401,141393375651537,129323369334942,137091767358791⟩ (by decide +kernel))
+   (chunk ⟨91379586130515,98596658353399,89089713056484,96186849148056⟩ (by decide +kernel)))
+   (stitch 12 20
+   (chunk ⟨77221683301813,85240656314259,75561235727601,83478433062043⟩ (by decide +kernel))
+   (stitch 12 8
+   (chunk ⟨66062544783392,73494378390553,64945267808761,73115124236580⟩ (by decide +kernel))
+   (chunk ⟨40501360544321,45374533751392,40039306619035,45048358006598⟩ (by decide +kernel))))))
+    (by decide)
+
+set_option maxHeartbeats 8000000 in
+private theorem b4x15y63 : check leaf 0 ⟨4,15,63⟩ = true :=
+  from_blocks _ 143 _ (by decide) (by decide) (by decide)
+   (stitch 72 71
+   (stitch 36 36
+   (stitch 12 24
+   (chunk ⟨226833291205704,200412276720736,230966791680048,205439023185920⟩ (by decide +kernel))
+   (stitch 12 12
+   (chunk ⟨189604260129374,178186424788443,193909831328899,182360016420864⟩ (by decide +kernel))
+   (chunk ⟨193505343381911,186586575006280,199896561041091,192743231672157⟩ (by decide +kernel))))
+   (stitch 12 24
+   (chunk ⟨231881468450810,226659254323168,239554161339111,234056014464674⟩ (by decide +kernel))
+   (stitch 12 12
+   (chunk ⟨255211310816465,250431798236755,254517298640674,249923916533863⟩ (by decide +kernel))
+   (chunk ⟨205519260476221,208971109004122,197786143502122,200807059359182⟩ (by decide +kernel)))))
+   (stitch 36 35
+   (stitch 12 24
+   (chunk ⟨142841904324317,150516873946964,138199064500277,146308938068805⟩ (by decide +kernel))
+   (stitch 12 12
+   (chunk ⟨99930002375624,107017846497809,97291220731064,104398197357325⟩ (by decide +kernel))
+   (chunk ⟨82015599200070,89810788364267,79980474211922,87517425594573⟩ (by decide +kernel))))
+   (stitch 12 23
+   (chunk ⟨72959758050609,80839990625847,71477464592422,79267128934846⟩ (by decide +kernel))
+   (stitch 12 11
+   (chunk ⟨64674278674326,72033866260841,63653510867445,71195648599550⟩ (by decide +kernel))
+   (chunk ⟨55436673776695,61623059283852,54777715450398,61560023421838⟩ (by decide +kernel))))))
+    (by decide)
+
+private theorem b3x7y31 : check leaf 1 ⟨3,7,31⟩ = true := combine _ 0 b4x14y62 b4x14y63 b4x15y62 b4x15y63
+
+private theorem b2x3y15 : check leaf 2 ⟨2,3,15⟩ = true := combine _ 1 b3x6y30 b3x6y31 b3x7y30 b3x7y31
+
+private theorem b1x1y7 : check leaf 3 ⟨1,1,7⟩ = true := combine _ 2 b2x2y14 b2x2y15 b2x3y14 b2x3y15
+
+private theorem b0x0y3 : check leaf 4 ⟨0,0,3⟩ = true := combine _ 3 b1x0y6 b1x0y7 b1x1y6 b1x1y7
+
+theorem root_0_3 : check leaf 4 (root 0 3) = true := b0x0y3
+
+end Wavefront.CornerRegions

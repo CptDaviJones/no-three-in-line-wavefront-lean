@@ -1,0 +1,19 @@
+Toolchain: Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+Command: lake env lean --stdin
+Input:
+import Conjectures.NoThreeInLine.DensityGain
+#print axioms Conjectures.NoThreeInLine.DensityGain
+Output:
+'Conjectures.NoThreeInLine.DensityGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0
+
+Command: lake env lean --stdin
+Input:
+import Conjectures.NoThreeInLine.DensityGainEventually
+#print axioms Conjectures.NoThreeInLine.DensityGainEventually
+Output:
+'Conjectures.NoThreeInLine.DensityGainEventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0
